@@ -57,6 +57,3 @@ public class core_java {
 
     }
 }
-
-
-// shubhang
