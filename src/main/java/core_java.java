@@ -1,5 +1,7 @@
+import java.io.FileNotFoundException;
 import java.util.*;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 public class core_java {
     public static void main(String[] args) {
@@ -35,7 +37,7 @@ public class core_java {
          *    Expected Output: [stream, hello, world, java]
          */
 
-        List<String> input = Arrays.asList("hello", "", "world", "java", " ", "stream", "api");
+        List<String> input = List.of("hello", "", "world", "java", " ", "stream", "api");
         List<String> output = input.stream()
                                     .sorted((s1, s2) -> s2.length()-s1.length())
                                     .limit(4)
@@ -77,9 +79,9 @@ public class core_java {
         Map<String, Integer> sortedMap = map.entrySet().stream()
                 .sorted((e1, e2) -> e1.getValue() - e2.getValue())
                 .collect(Collectors.toMap(
-                        Map.Entry::getKey,
-                        Map.Entry::getValue,
-                        (e1, _) -> e1, // Merge function
+                        Map.Entry::getKey,  // this is the key of new Map
+                        Map.Entry::getValue, // this is the value of new Map
+                        (e1, _) -> e1, // Merge function (the value associated with keys are duplicate it keeps the first one).
                         LinkedHashMap::new // Use LinkedHashMap to maintain insertion order
 
                 )
@@ -87,5 +89,42 @@ public class core_java {
         System.out.println(sortedMap);
 
         //------------------------------------------------------------
+
+        List<List<Integer>> list2 = List.of(List.of(1, 2, 3), List.of(4, 5, 6), List.of(7, 8, 9));
+        List<Integer> flattenList = list2.stream()
+                .flatMap(x -> x.stream()
+                        .map(y -> y+2))
+                .toList();
+
+        System.out.println(flattenList);
+
+        String s1 = new String("Ram"); // objects are created in heap memory and string literal: "Ram" is created in string pool
+        String s2 = "Ram"; // now that "Ram" is already in string pool, it will not create a new object in heap memory, it will point to the same object in string pool.
+        System.out.println(s1 == s2); // false, because s1 is a new object in heap memory and s2 is a reference to the object in string pool.
+
+
+        custom.main(new String[]{});
     }
 }
+
+class custom {
+    public static void main(String[] args) {
+        try {
+            method1("dummy");
+        } catch (ClassNotFoundException e){
+            System.out.println(e.getMessage());
+        } catch (InterruptedException e) {
+            System.out.println(e.getMessage());
+        } /* catch (FileNotFoundException e) {   This will not be caught because method1 does not throw FileNotFoundException
+            System.out.println(e.getMessage());
+        } */
+    }
+
+    public static void method1(String name) throws ClassNotFoundException,  InterruptedException{
+        if (name.equals("dummy")) throw new ClassNotFoundException("Class Not Found Exception");
+        else if (name.equals("Interrupted")) throw new InterruptedException("Interrupted Exception");
+
+    }
+}
+
+// shubhang dutta
