@@ -1,10 +1,17 @@
-import java.io.FileNotFoundException;
 import java.util.*;
 import java.util.stream.Collectors;
-import java.util.stream.Stream;
+import java.util.concurrent.CopyOnWriteArrayList;
 
 public class core_java {
     public static void main(String[] args) {
+        CopyOnWriteArrayList<Integer> list4 = new CopyOnWriteArrayList<>();
+        list4.add(1);
+        list4.add(2);
+        for (int num : list4) {
+            list4.add(num+1); // No ConcurrentModificationException
+        }
+        System.out.println(list4);
+
         List<Integer> list = Arrays.asList(1, 2, 3, 4, 5);
         int sum = list
                 .stream()
@@ -92,18 +99,21 @@ public class core_java {
 
         List<List<Integer>> list2 = List.of(List.of(1, 2, 3), List.of(4, 5, 6), List.of(7, 8, 9));
         List<Integer> flattenList = list2.stream()
-                .flatMap(x -> x.stream()
-                        .map(y -> y+2))
+                .flatMap(x ->
+                        x.stream()
+                        .map(y -> y+2)
+                )
                 .toList();
 
         System.out.println(flattenList);
 
         String s1 = new String("Ram"); // objects are created in heap memory and string literal: "Ram" is created in string pool
-        String s2 = "Ram"; // now that "Ram" is already in string pool, it will not create a new object in heap memory, it will point to the same object in string pool.
-        System.out.println(s1 == s2); // false, because s1 is a new object in heap memory and s2 is a reference to the object in string pool.
+        String s3 = s1.intern();
+        String s2 = "Ram"; // now that "Ram" is already in string pool, it will not create a new object in string pool, it will point to the same object in string pool.
+        System.out.println("String Comparison: " + (s3 == s2)); // false, because s1 is a new object in heap memory and s2 is a reference to the object in string pool.
 
 
-        custom.main(new String[]{});
+//        custom.main(new String[]{});
     }
 }
 
